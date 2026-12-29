@@ -2,6 +2,10 @@ import fs from "node:fs";
 import vm from "node:vm";
 const core = vm.createContext({});
 vm.runInContext(
+  fs.readFileSync(new URL("./business.js", import.meta.url), "utf8"),
+  core,
+);
+vm.runInContext(
   fs.readFileSync(new URL("./core.js", import.meta.url), "utf8"),
   core,
 );
@@ -18,14 +22,16 @@ const response = await fetch("http://127.0.0.1:11434/api/generate", {
       type: "array",
       items: {
         type: "string",
-        enum: requested.length ? requested : ["部门", "备注", "项目", "分类"],
+        enum: requested.length ? requested : core.formFor(q).fields,
       },
       maxItems: requested.length,
       uniqueItems: true,
     },
     options: { temperature: 0 },
     prompt:
-      "只输出 JSON 数组，选出用户要求的附加字段，可选部门、备注、项目、分类。" +
+      "只输出 JSON 数组，选出用户要求的附加字段，可选" +
+      requested.join("、") +
+      "。" +
       q,
   }),
 });
@@ -38,6 +44,6 @@ if (
   selected.some((x) => !requested.includes(x))
 )
   throw Error("请核对模型返回的字段");
-const html = core.generate(selected);
+const html = core.generate(selected, core.formFor(q));
 fs.writeFileSync("generated.html", html, { flag: "wx" });
 console.log(fields);

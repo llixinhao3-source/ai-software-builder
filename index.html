@@ -4,7 +4,7 @@
     name="viewport"
     content="width=device-width, initial-scale=1"
   />
-  <title>记账应用生成器 · App Builder</title
+  <title>业务表单生成器 · App Builder</title
   ><style>
     * {
       box-sizing: border-box;
@@ -120,26 +120,38 @@
         grid-template-columns: 1fr;
       }
     }
+    select {
+      width: 100%;
+      padding: 10px;
+      font: inherit;
+      margin: 6px 0 16px;
+      border: 1px solid #aac0bd;
+      border-radius: 8px;
+      background: white;
+      color: inherit;
+    }
   </style>
   <main>
     <header><span>06 / 06</span>APP BUILDER</header>
-    <h1>记账应用生成器</h1>
-    <p>用一句话定义记账字段，预览并下载一个能独立运行的 HTML 小应用。</p>
+    <h1>业务表单生成器</h1>
+    <p>描述账本、库存或签到需求，预览并下载独立 HTML。</p>
     <article>
       <section>
+        <label>示例需求<select id="scene"></select></label>
         <label
           >需求<textarea id="q" rows="4">
 做一个带部门和备注的收支账本</textarea></label
         ><button id="build">生成应用</button>
         <pre id="schema"></pre>
-        <a id="save" download="ledger.html" hidden>下载 HTML</a>
+        <a id="save" download="form.html" hidden>下载 HTML</a>
       </section>
       <section>
-        <iframe title="模拟账本" sandbox="allow-scripts" id="preview"></iframe>
+        <iframe title="应用预览" sandbox="allow-scripts" id="preview"></iframe>
       </section>
     </article>
     <footer>LLIXINHAO3-SOURCE <span>LOCAL DEMO</span></footer>
   </main>
+  <script src="business.js"></script>
   <script src="core.js"></script>
   <script src="app.js"></script>
 </html>

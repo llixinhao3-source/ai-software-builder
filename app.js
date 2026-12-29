@@ -5,8 +5,9 @@ $("build").onclick = () => {
   $("preview").srcdoc = "";
   try {
     const fields = schema($("q").value),
-      html = generate(fields);
-    $("schema").textContent = ["金额", ...fields].join(" / ");
+      form = formFor($("q").value),
+      html = generate(fields, form);
+    $("schema").textContent = [form.label, ...fields].join(" / ");
     $("preview").srcdoc = html;
     $("save").href = URL.createObjectURL(
       new Blob([html], { type: "text/html" }),
@@ -16,4 +17,9 @@ $("build").onclick = () => {
     $("schema").textContent = e.message;
   }
 };
-$("build").click();
+forms.forEach((item, i) => $("scene").add(new Option(item.title, i)));
+$("scene").onchange = () => {
+  $("q").value = forms[$("scene").value].example;
+  $("build").click();
+};
+$("scene").onchange();
