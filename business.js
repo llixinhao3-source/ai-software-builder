@@ -1,5 +1,6 @@
 const forms = [
   {
+    id: "ledger",
     title: "收支账本",
     keywords: ["账本", "记账", "收支"],
     fields: ["部门", "备注", "项目", "分类"],
@@ -14,6 +15,7 @@ const forms = [
     example: "做一个带部门和备注的收支账本",
   },
   {
+    id: "stock",
     title: "库存变动",
     keywords: ["库存", "出入库"],
     fields: ["仓库", "货号", "备注"],
@@ -25,6 +27,7 @@ const forms = [
     example: "出入库带仓库、货号和备注",
   },
   {
+    id: "attendance",
     title: "活动签到",
     keywords: ["签到", "出勤"],
     fields: ["班级", "活动", "备注"],
